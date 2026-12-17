@@ -1,0 +1,190 @@
+!
+!
+version 15.2
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+no service password-encryption
+service compress-config
+!
+hostname Core1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+clock timezone cst -6 0
+!
+!
+!
+!
+!
+no ipv6 cef
+vtp mode transparent
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name lab.local
+!
+!
+ip cef
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,20,30,99 priority 24576
+!
+!
+vlan 10
+ name USERS
+!
+vlan 20
+ name VOICE
+!
+vlan 30
+ name SERVERS
+!
+vlan 99
+ name MGMT
+!
+vlan 100
+ name OOB
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.0.254.1 255.255.255.255
+ ip ospf 1 area 0
+!
+interface Port-channel1
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/0
+ description Po1-member
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet0/1
+ description Po1-member
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface Ethernet0/2
+ description Trunk-to-Dist
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet0/3
+ description Trunk-to-Dist
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Ethernet1/0
+ description To-HQ-Edge
+ no switchport
+ ip address 10.0.255.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf 1 area 0
+!
+interface Ethernet1/1
+ description OOB-MGMT
+ no switchport
+ ip address 192.168.23.101 255.255.255.0
+!
+interface Ethernet1/2
+!
+interface Ethernet1/3
+!
+interface Vlan10
+ ip address 10.0.0.2 255.255.255.0
+ ip helper-address 10.0.254.3 
+ standby version 2
+ standby 10 ip 10.0.0.1
+ standby 10 priority 110
+ standby 10 preempt
+ ip ospf 1 area 0
+!
+interface Vlan20
+ ip address 10.0.1.2 255.255.255.0
+ ip helper-address 10.0.254.3 
+ standby version 2
+ standby 20 ip 10.0.1.1
+ standby 20 priority 110
+ standby 20 preempt
+ ip ospf 1 area 0
+!
+interface Vlan30
+ ip address 10.0.2.2 255.255.255.0
+ standby version 2
+ standby 30 ip 10.0.2.1
+ standby 30 priority 110
+ standby 30 preempt
+ ip ospf 1 area 0
+!
+interface Vlan99
+ ip address 10.0.3.2 255.255.255.0
+ standby version 2
+ standby 99 ip 10.0.3.1
+ standby 99 priority 110
+ standby 99 preempt
+ ip ospf 1 area 0
+!
+router ospf 1
+ router-id 10.0.254.1
+ passive-interface default
+ no passive-interface Ethernet1/0
+!
+ip forward-protocol nd
+!
+no ip http server
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+!
+!
+logging host 10.0.2.10
+!
+!
+snmp-server host 10.0.2.10 version 2c <removed> 
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ logging synchronous
+ login local
+ transport input ssh
+!
+ntp server 10.0.2.10
+!
+!
+end
