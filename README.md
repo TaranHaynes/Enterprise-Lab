@@ -31,7 +31,7 @@ The lab has 12 Cisco IOL devices, 3 virtual PCs and 1 Linux server.
 | Branch B | BrB-R1, BrB-SW1, BrB-PC1 |
 | Management | OOB-SW (unmanaged IOL L2 switch), Cloud0 (pnet0), Admin PC |
 
-The diagrams in [`diagrams/`](diagrams/) are drawn in draw.io, one page each:
+The diagrams in [`diagrams/`](Diagram) are drawn in draw.io, one page each:
 
 - **Physical:** links, ports and trunk VLAN lists
 - **Logical:** OSPF areas, /30 links, HSRP and subnets
