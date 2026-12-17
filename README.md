@@ -119,7 +119,7 @@ enterprise-lab/
 ## Rebuilding it
 
 1. Install EVE-NG (the free Community edition works) and add Cisco IOL L2 and L3 images, a Linux server image and a licence file.
-2. Follow the build guide in [`docs/`]([docs/Enterprise_Lab_EVE-NG_Build_Guide.pdf](https://github.com/TaranHaynes/Enterprise-Lab/blob/925f79829004c83594722153c2323a8c76c0d77e/docs/Enterprise%20Lab%20EVE-NG%20Build%20Guide.pdf)): create and cable the nodes, set up OOB management, then build HQ Layer 2, HQ Layer 3, WAN and OSPF, the branches, and the services.
+2. Follow the build guide in [`docs/`](docs): create and cable the nodes, set up OOB management, then build HQ Layer 2, HQ Layer 3, WAN and OSPF, the branches, and the services.
 3. Verify each phase before moving on.
 
 ## Backing up the configs
