@@ -5,7 +5,7 @@ A three-site enterprise network built and tested in EVE-NG: a redundant HQ campu
 
 **Author:** Taran Haynes | **Version:** 1.0 | **Date:** December 2026
 
-![Topology]Diagram/physical.png/Enterprise-lab-Physical.drawio.png)
+![Topology](Diagram/physical.png/Enterprise-lab-Physical.drawio.png)
 
 ## What it demonstrates
 
