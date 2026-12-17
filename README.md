@@ -4,7 +4,7 @@ A three-site enterprise network built and tested in EVE-NG: a redundant HQ campu
 
 **Author:** Taran Haynes | **Version:** 1.0 | **Date:** December 2026
 
-![Topology](diagrams/topology.png)
+![Topology](Diagram/topology.png)
 
 ## What it demonstrates
 
